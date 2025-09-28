@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="perjalananku.css">
+  <link rel="stylesheet" href="header.css">
+  <link rel="icon" type="image/x-icon" href="image/icon.png">
+  <title>My Journey</title>
+</head>
+<body>
+  <div class="header">
+    <a href="main-page.html">
+      <img src="image/logo-white.png" alt="Logo gasNGENG" class="logo-img">
+    </a>
+    <div class="right">
+      <div class="logo-p">My Journey</div>
+      <a href="about-us.html" class="logo">About Us</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="box-container">
+      <div id="output-container"></div>
+      <button class="plus"><a href="add-perjalanan.html"><img class="plus-img" src="image/plus-icon (2).png"></a></button>
+    </div>
+    <button id="clear-btn" class="clear-btn">Clear All trips</button>
+  </div>
+      <script>
+        let daftar = JSON.parse(localStorage.getItem("perjalanan")) || [];
+
+        const container = document.getElementById("output-container");
+
+        function renderPerjalanan() {
+          container.innerHTML = "";
+          if (daftar.length === 0) {
+            container.innerHTML = "<p>No trips saved yet.</p>";
+          } else {
+            daftar.forEach((p) => {
+              container.innerHTML += `
+                <div class="output-card">
+                  <h3><span class="highlight">${p.judul}</span></h3>
+                  <ul>
+                    <li>You will depart on <span class="highlight">${p.tanggalB}</span></li>
+                    <li>You will return on <span class="highlight">${p.tanggalP}</span></li>
+                    <li>You will visit <span class="highlight">${p.kota}</span></li>
+                    <li>You will stay at <span class="highlight">${p.nginap}</span></li>
+                    <li>You will travel by <span class="highlight">${p.kendaraan}</span></li>
+                    <li>Your budget is Rp. <span class="highlight">${p.budget}</span></li>
+                  </ul>
+                </div> `;
+            });
+          }
+        }
+
+        renderPerjalanan();
+
+        document.getElementById("clear-btn").addEventListener("click", () => {
+          localStorage.removeItem("perjalanan");
+          daftar = [];
+          renderPerjalanan();
+          alert("All trips have been deleted");
+        })
+      </script>
+</body>
+</html>

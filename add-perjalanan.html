@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="stylesheet" href="add-perjalanan.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="icon" type="image/x-icon" href="image/icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mulai jadwal!</title>
+  </head>
+  <body>
+    <div class="header">
+      <a href="main-page.html">
+        <img src="image/logo-white.png" alt="Logo gasNGENG" class="logo-img">
+      </a>
+      <div class="right">
+        <a href="perjalananku.html" class="logo">My Journey</a>
+        <a href="about-us.html" class="logo">About Us</a>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="jadwal-container">
+        <form id="travel-form">
+          <input type="text" name="judul" placeholder="Enter your trip title" required>
+
+          <label for="tanggal-b">Choose departure date:</label>
+          <input type="date" name="tanggal-b" placeholder="Choose departure date" required>
+
+          <label for="tanggal-p">Choose return date:</label>
+          <input type="date" name="tanggal-p" placeholder="Choose return date" required>
+
+          <input type="text" name="kota" placeholder="Enter your destination" required>
+
+          <input type="text" name="nginap" placeholder="Enter your accomodation" required>
+          <input type="text" name="kendaraan" placeholder="Enter your transpotation" required>
+          <input type="text" name="budget" placeholder="Enter your budget" readonly required>
+
+          <div class="form-button">
+            <button type="submit">Done</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="popup" id="popupForm">
+        <div class="popup-content">
+          <h3>Detail Budget</h3>
+          <input type="number" id="transport" placeholder="Transpotation" required>
+          <input type="number" id="hotel" placeholder="Accomodation" required>
+          <input type="number" id="makan" placeholder="Food" required>
+          <input type="number" id="lainnya" placeholder="Others">
+
+          <br>
+          <div class="popup-btn">
+            <button class="calc-btn" onclick="hitungBudget()">Count</button>
+            <button class="close-btn" onclick="tutupPopup()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+          document.getElementById("travel-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const perjalanan = {
+              judul: document.querySelector("[name='judul']").value,
+              tanggalB: document.querySelector("[name='tanggal-b']").value,
+              tanggalP: document.querySelector("[name='tanggal-p']").value,
+              kota: document.querySelector("[name='kota']").value,
+              nginap: document.querySelector("[name='nginap']").value,
+              kendaraan: document.querySelector("[name='kendaraan']").value,
+              budget: document.querySelector("[name='budget']").value,
+            }
+
+            let daftar = JSON.parse(localStorage.getItem("perjalanan")) || [];
+
+            daftar.push(perjalanan);
+
+            localStorage.setItem("perjalanan", JSON.stringify(daftar));
+
+            window.location.href = "perjalananku.html";
+          });
+
+          const budgetInput = document.querySelector("[name='budget']");
+          const popupForm = document.getElementById("popupForm");
+
+          budgetInput.addEventListener("click", () => {
+            popupForm.classList.add("show");
+          });
+
+          function tutupPopup() {
+            popupForm.classList.remove("show")
+          }
+
+          function hitungBudget() {
+            let transport = parseInt(document.getElementById("transport").value) || 0;
+            let hotel = parseInt(document.getElementById("hotel").value) || 0;
+            let makan = parseInt(document.getElementById("makan").value) || 0;
+            let lainnya = parseInt(document.getElementById("lainnya").value) || 0;
+
+            let total = transport + hotel + makan + lainnya;
+
+            budgetInput.value = "Rp " + total.toLocaleString();
+            tutupPopup();
+          }
+    </script>
+  </body>
+</html>

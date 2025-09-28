@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gasNGENG</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.14/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.14/index.global.min.js"></script>
+
+    <link rel="icon" type="image/x-icon" href="image/icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="footer.css">
+  </head>
+  <body>
+    <div class="header">
+        <a href="main-page.html">
+          <img src="image/logo-white.png" alt="Logo gasNGENG">
+        </a>
+        <div class="right">
+          <a href="perjalananku.html" class="logo">My Journey</a>
+          <a href="about-us.html" class="logo">About us</a>
+        </div>
+    </div>
+    
+    <div class="main">
+      <div class="home">
+        <div class="hero-container">
+          <div class="hero-text">Capture Your Journey,
+             Every Moment in One Place
+          </div>
+          <div class="sub-hero-text">gasNGENG is your go-to buddy for every 
+            adventure. You can plan your trips, save all your travel details 
+            safely in one spot, and even check your budget with the budget calculator
+             to make sure it matches your dream destination.
+          </div>
+        </div>
+      </div>
+
+      <div class="container-fitur">
+        <a href="add-perjalanan.html" class="fitur">
+            <div class="fitur-name">Plan Your Trip!</div>
+            <div class="panah-cont">
+              <div class="kata-ajak">Begin Your Adventure</div>
+              <div class="panah">></div>
+            </div>
+        </a>
+      </div>
+    
+    <div class="kalender-container">
+      <h1>Your Travel Calendar</h1>
+      <div id="calendar"></div>
+
+      <script>
+        const daftar = JSON.parse(localStorage.getItem("perjalanan")) || [];
+
+        const events = daftar.map(p => ({
+          title: p.judul + " - " + p.kota,
+          start: p.tanggalB,
+          end: p.tanggalP
+        }));
+
+        document.addEventListener("DOMContentLoaded", function() {
+          const calendarEl = document.getElementById("calendar");
+          const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: "dayGridMonth",
+            events: events
+          });
+          calendar.render();
+        });
+      </script>
+    </div>
+
+    <div class="footer">
+      <div class="footer-container">
+        <div class="follow">Follow Us!</div>
+        <a href="https://www.instagram.com/annisa_s_m/" class="ig">@annisa_s_m</a>
+        <a href="https://www.instagram.com/jocesudikdo/" class="ig">@jocesudikdo</a>
+      </div>
+
+      <div class="or">
+        <div>&copy; 2025 gasNGENG. All rights reserved</div>
+      </div>
+
+      <div class="footer-container">
+        <div class="contact">Contact Us!</div>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maisaannisaaa@gmail.com" class="email" target="_blank">maisaannisaaa@gmail.com</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jocesudigdo947@gmail.com" class="email" target="_blank">jocesudigdo947@gmail.com</a>
+      </div>
+    </div>
+  </body>
+</html>

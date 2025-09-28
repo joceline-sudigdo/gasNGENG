@@ -1,0 +1,137 @@
+body {
+  background-color: lightgray;
+}
+
+.logo-p {
+  color: rgb(250, 236, 88);
+  font-size: 20px;
+  font-family: monospace;
+  cursor: pointer;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: rgb(250, 236, 88);
+}
+
+.main {
+  margin-top: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.box-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 100px;
+}
+
+.plus {
+  background-color: rgb(250, 236, 88);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  width: 500px;
+  height: auto;
+  max-height: 370px;
+  padding: 30px;
+  margin: 0 auto  50px;
+  flex: 1;
+  font-family: monospace;
+  font-size: 20px;
+}
+
+.plus-img {
+  width: 50%;
+  height: auto;
+}
+
+.output-card {
+  background-color: rgb(250, 236, 88);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  padding: 30px;
+  margin: 0 auto  50px;
+  flex: 1;
+  font-family: monospace;
+  font-size: 20px;
+}
+
+.perjalanan-card {
+  background-color: white;
+  border-radius: 10px;
+}
+
+#output-judul {
+  text-align: center;
+}
+
+li {
+  list-style-type: disc;
+  margin-bottom: 15px;
+}
+
+.highlight {
+  background-color: white;
+  padding: 6px;
+  border-radius: 5px;
+}
+
+.clear-btn {
+  margin: 0;
+  background-color: white;
+  color: black;
+  font-size: 20px;
+  font-family: monospace;
+  padding: 7px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background-color: rgba(255, 255, 255, 0.753);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .img:hover {
+    width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .output-card {
+    font-size: 15px;
+    padding: 10px;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .plus {
+    font-size: 15px;
+    padding: 10px;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .box-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  }
+}
